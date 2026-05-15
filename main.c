@@ -32,6 +32,38 @@ void enqueue(Queue* q, Node* node) {
 Node* dequeue(Queue* q) {
     return q->items[q->front++];
 }
+int isSubtreeLesser(Node* node, char value) {
+    if (node == NULL) return 1; // An empty tree is a BST
+    if ((node->data <= value) &&  // Current node must be less than value
+        isSubtreeLesser(node->left, value) &&
+        isSubtreeLesser(node->right, value))
+               return 1;
+    else
+        return 0;
+}
+
+int isSubtreeGreater(Node* node, char value) {
+    if (node == NULL) return 1; // An empty tree is a BST
+    if ((node->data > value) && // Current node must be greater than value
+        isSubtreeGreater(node->left, value) &&
+        isSubtreeGreater(node->right, value))
+           return 1;
+        else
+        return 0;
+}
+
+int isBinarySearchTree(Node* node) {
+    if (node == NULL) return 1; // An empty tree is a BST
+    if (isSubtreeLesser(node->left,node->data)&& 
+        isSubtreeGreater(node->right,node->data)&&
+        isBinarySearchTree(node->left ) &&
+        isBinarySearchTree(node->right)) 
+        return  1;
+    else
+        return 0;
+}
+
+
 
 /* ── BST Insert ── */
 void insert(Node** root, char data) {
@@ -40,7 +72,7 @@ void insert(Node** root, char data) {
         (*root)->data  = data;
         (*root)->left  = NULL;
         (*root)->right = NULL;
-    } else if (data < (*root)->data) {
+    } else if (data <= (*root)->data) {
         insert(&(*root)->left,  data);
     } else {
         insert(&(*root)->right, data);
@@ -83,5 +115,25 @@ int main(void) {
     LevelOrder(root);
     printf("\n");
 
+    Node* root2=NULL;
+
+    insert(&root2,'M');
+      insert(&root2,'C');
+        insert(&root2,'K');
+          insert(&root2,'L');
+            insert(&root2,'B');
+              insert(&root2,'H');
+                insert(&root2,'Y');
+                  insert(&root2,'T');
+                    insert(&root2,'M');
+
+    
+    printf("\n");
+                    isBinarySearchTree(root)?printf(" YES"): printf("NOO");
+                    printf("\n");
+    LevelOrder(root2);
+printf("\n");
+    isBinarySearchTree(root2)?printf(" YES"): printf("NOO");
+    printf("\n");
     return 0;
 }
